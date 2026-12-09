@@ -1,0 +1,32 @@
+[
+  {
+    "id": "STK-001",
+    "name": "Kablosuz Mouse",
+    "category": "Elektronik",
+    "sku": "MOU-001",
+    "price": 549.99,
+    "stock": 42,
+    "minStock": 10,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "STK-002",
+    "name": "Mekanik Klavye",
+    "category": "Elektronik",
+    "sku": "KEY-002",
+    "price": 1899.99,
+    "stock": 8,
+    "minStock": 10,
+    "createdAt": "2026-12-02"
+  },
+  {
+    "id": "STK-003",
+    "name": "USB-C Kablo",
+    "category": "Aksesuar",
+    "sku": "CAB-003",
+    "price": 199.99,
+    "stock": 0,
+    "minStock": 15,
+    "createdAt": "2026-12-03"
+  }
+]
