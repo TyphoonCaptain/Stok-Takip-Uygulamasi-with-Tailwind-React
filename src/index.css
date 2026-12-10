@@ -32,7 +32,7 @@ button {
   cursor: pointer;
 }
 
-/* Ana sayfa ve üst başlık */
+/* Genel sıfırlama ve temel sayfa stilleri */
 .app-shell {
   min-height: 100vh;
 }
@@ -149,7 +149,7 @@ button {
   background: #d94c5a;
 }
 
-/* Özet kartları */
+/* Özet kartları: grid yerleşimi, ikon renkleri ve metinler */
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -249,6 +249,7 @@ button {
 }
 
 /* Ürün tablosu */
+/* Ürün envanteri tablosunun ana kartı */
 .table-card {
   overflow: hidden;
   border: 1px solid #e9edf4;
@@ -842,6 +843,7 @@ tbody tr:hover {
 }
 
 /* Tablet ve mobil görünüm */
+/* Tablet ve mobil ekranlar için responsive düzenlemeler */
 @media (max-width: 1250px) {
   .page-container {
     width: min(100% - 48px, 1320px);

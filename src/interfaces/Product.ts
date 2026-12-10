@@ -1,3 +1,4 @@
+// Uygulama genelinde kullanılan ürün veri modeli.
 export interface Product {
   id: string
   name: string
@@ -9,4 +10,5 @@ export interface Product {
   createdAt: string
 }
 
+// Formdan gelen alanlar; id ve createdAt uygulama tarafından oluşturulur.
 export type ProductFormValues = Omit<Product, 'id' | 'createdAt'>

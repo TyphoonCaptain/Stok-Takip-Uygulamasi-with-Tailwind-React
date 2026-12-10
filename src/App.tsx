@@ -16,6 +16,7 @@ import ProductDrawer from './components/ProductDrawer'
 import ConfirmDialog from './components/ConfirmDialog'
 import ProductTable from './components/ProductTable'
 
+// Sayısal stok değerlerini Türk Lirası biçiminde gösterir.
 const money = (value: number) =>
   value.toLocaleString('tr-TR', {
     style: 'currency',
@@ -24,6 +25,7 @@ const money = (value: number) =>
   })
 
 export default function App() {
+  // Uygulamanın ürünleri ve arayüzdeki açılır pencereler bu state'lerde yönetilir.
   const [products, setProducts] = useState<Product[]>(loadProducts)
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
@@ -32,10 +34,12 @@ export default function App() {
   const [deleting, setDeleting] = useState<Product | null>(null)
   const [toast, setToast] = useState('')
 
+  // Ürün listesi her değiştiğinde güncel veriyi tarayıcının localStorage alanına kaydet.
   useEffect(() => {
     saveProducts(products)
   }, [products])
 
+  // Arama ve kategori filtresini uygula; bağımlılıklar değişmedikçe sonucu yeniden hesaplama.
   const filteredProducts = useMemo(() => {
     const term = search.toLocaleLowerCase('tr-TR')
 
@@ -48,6 +52,7 @@ export default function App() {
     })
   }, [products, search, category])
 
+  // Dashboard kartlarında gösterilecek özet değerleri ürün listesinden türet.
   const totalStock = products.reduce((sum, product) => sum + product.stock, 0)
   const stockValue = products.reduce(
     (sum, product) => sum + product.stock * product.price,
@@ -58,11 +63,13 @@ export default function App() {
   ).length
   const outOfStock = products.filter((product) => product.stock === 0).length
 
+  // CRUD işlemlerinden sonra kısa süreli kullanıcı bildirimi göster.
   const notify = (message: string) => {
     setToast(message)
     window.setTimeout(() => setToast(''), 2600)
   }
 
+  // Yeni ürüne benzersiz bir kimlik ve oluşturulma tarihi ekleyerek listeye başa yerleştir.
   const addProduct = (values: ProductFormValues) => {
     const product: Product = {
       ...values,
@@ -75,6 +82,7 @@ export default function App() {
     notify('Ürün başarıyla eklendi')
   }
 
+  // Yalnızca düzenlenen ürünün alanlarını güncelle; diğer ürünleri koru.
   const updateProduct = (values: ProductFormValues) => {
     if (!editing) return
 
@@ -87,6 +95,7 @@ export default function App() {
     notify('Ürün bilgileri güncellendi')
   }
 
+  // Silme onayı geldikten sonra seçilen ürünü listeden çıkar.
   const deleteProduct = () => {
     if (!deleting) return
 
@@ -120,6 +129,7 @@ export default function App() {
           </div>
         </section>
 
+        {/* Ürün, adet, düşük stok ve toplam envanter değerini özetleyen kartlar. */}
         <section className="summary-grid" aria-label="Stok özeti">
           <article className="summary-card">
             <div className="summary-top">
@@ -162,6 +172,7 @@ export default function App() {
           </article>
         </section>
 
+        {/* Tabloya yalnızca arama ve kategori filtresinden geçen ürünleri gönder. */}
         <ProductTable
           products={filteredProducts}
           search={search}
@@ -178,6 +189,7 @@ export default function App() {
         </footer>
       </div>
 
+      {/* Ekleme ve silme işlemleri modal; güncelleme işlemi sağ drawer ile açılır. */}
       {adding && (
         <Modal
           title="Yeni ürün ekle"

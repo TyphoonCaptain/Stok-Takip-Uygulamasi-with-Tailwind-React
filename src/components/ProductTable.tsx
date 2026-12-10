@@ -11,12 +11,14 @@ interface Props {
   onDelete: (product: Product) => void
 }
 
+// Ürünün stok miktarına göre durum etiketini belirle.
 function StockStatus({ product }: { product: Product }) {
   if (product.stock === 0) return <span className="status status-out"><i />Stokta yok</span>
   if (product.stock <= product.minStock) return <span className="status status-low"><i />Düşük stok</span>
   return <span className="status status-good"><i />Stokta</span>
 }
 
+// Ürün tablosu; arama, kategori filtresi ve satır işlemlerini üst component'ten alır.
 export default function ProductTable({ products, search, setSearch, category, setCategory, onEdit, onDelete }: Props) {
   return (
     <section className="table-card">
@@ -24,6 +26,7 @@ export default function ProductTable({ products, search, setSearch, category, se
         <div><h2>Ürün envanteri</h2><p>Ürünlerini görüntüle ve yönet</p></div>
         <span className="count-pill">{products.length} ürün</span>
       </div>
+      {/* Kontrollü input ve select değerleri App component'indeki state ile senkron tutulur. */}
       <div className="table-tools">
         <div className="search-box"><Search size={17} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Ürün adı veya stok kodu ara..." /></div>
         <select className="filter-select" value={category} onChange={e => setCategory(e.target.value)}><option value="all">Tüm kategoriler</option><option>Elektronik</option><option>Aksesuar</option><option>Ofis</option><option>Diğer</option></select>
@@ -31,6 +34,7 @@ export default function ProductTable({ products, search, setSearch, category, se
       <div className="table-scroll">
         <table>
           <thead><tr><th>ÜRÜN</th><th>STOK KODU</th><th>KATEGORİ</th><th>FİYAT</th><th>STOK</th><th>DURUM</th><th className="action-col">İŞLEM</th></tr></thead>
+          {/* Her ürün için bir satır oluştur; id, React'in satırları takip etmesini sağlar. */}
           <tbody>
             {products.map((product, index) => (
               <tr key={product.id}>

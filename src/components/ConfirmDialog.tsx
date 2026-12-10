@@ -4,6 +4,7 @@ import Modal from './Modal'
 
 interface Props { product: Product; onClose: () => void; onConfirm: () => void }
 
+// Silme işlemi doğrudan yapılmaz; kullanıcıdan açık onay alınır.
 export default function ConfirmDialog({ product, onClose, onConfirm }: Props) {
   return (
     <Modal title="Ürünü silmek istiyor musun?" subtitle="Bu işlem geri alınamaz." onClose={onClose}>

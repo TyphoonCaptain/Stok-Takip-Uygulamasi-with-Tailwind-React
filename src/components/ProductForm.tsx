@@ -9,20 +9,24 @@ interface ProductFormProps {
   onCancel: () => void
 }
 
+// Ekleme modunda formun başlangıç değerleri.
 const emptyValues: ProductFormValues = {
   name: '', category: 'Elektronik', sku: '', price: 0, stock: 0, minStock: 5,
 }
 
 export default function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
+  // product gönderilmişse düzenleme, gönderilmemişse yeni ürün oluşturma modu kullanılır.
   const [values, setValues] = useState<ProductFormValues>(product ? {
     name: product.name, category: product.category, sku: product.sku,
     price: product.price, stock: product.stock, minStock: product.minStock,
   } : emptyValues)
 
+  // Input değerlerini güncelle; fiyat ve stok alanlarını number türüne dönüştür.
   const update = (key: keyof ProductFormValues, value: string) => {
     setValues(prev => ({ ...prev, [key]: ['price', 'stock', 'minStock'].includes(key) ? Number(value) : value }))
   }
 
+  // Formun sayfayı yenilemesini engelle ve değerleri üst component'e ilet.
   const submit = (e: FormEvent) => {
     e.preventDefault()
     onSubmit(values)

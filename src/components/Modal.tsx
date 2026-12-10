@@ -8,8 +8,10 @@ interface ModalProps {
   children: ReactNode
 }
 
+// Ekleme ve onay pencerelerinde tekrar kullanılan genel modal bileşeni.
 export default function Modal({ title, subtitle, onClose, children }: ModalProps) {
   return (
+    {/* Yalnızca arka planın kendisine tıklanırsa modal kapatılır. */}
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <section className="modal-card" role="dialog" aria-modal="true">
         <div className="modal-heading">

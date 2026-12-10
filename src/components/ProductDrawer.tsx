@@ -8,6 +8,7 @@ interface Props {
   onSave: (values: ProductFormValues) => void
 }
 
+// Ürün düzenleme formunu ekranın sağından açılan panel içinde gösterir.
 export default function ProductDrawer({ product, onClose, onSave }: Props) {
   return (
     <div className="drawer-overlay" onMouseDown={e => e.target === e.currentTarget && onClose()}>
